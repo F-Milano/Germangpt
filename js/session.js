@@ -7,7 +7,7 @@ export function expose(record, id) {
     lastPractice:new Date().toISOString()}
 }
 
-export const acquisition = ['target','speak','source','target','speak']
+export const acquisition = ['target','source','target']
 export const consolidation = ['source','recall','target','speak','rate']
 
 // Invalidate outstanding callbacks before cancel(), which may itself fire an error.
@@ -21,13 +21,17 @@ export class AudioSteps {
   wait(ms, done) {
     this.timer = setTimeout(done, ms)
   }
-  say(text, lang, rate, done, failed) {
+  say(text, lang, rate, done, failed, started) {
     const token = ++this.token
     const utterance = this.voice = new SpeechSynthesisUtterance(text)
     utterance.lang = lang
     utterance.rate = rate
     let start = performance.now()
-    utterance.onstart = () => start = performance.now()
+    utterance.onstart = () => {
+      if (token !== this.token) return
+      start = performance.now()
+      started()
+    }
     const finish = callback => {
       if (token !== this.token) return
       clearTimeout(this.timer)
@@ -37,6 +41,7 @@ export class AudioSteps {
     utterance.onend = () => finish(() => done(performance.now()-start))
     utterance.onerror = () => finish(failed)
     this.timer = setTimeout(() => finish(failed), 60000)
-    speechSynthesis.speak(utterance)
+    try { speechSynthesis.speak(utterance) }
+    catch { finish(failed) }
   }
 }

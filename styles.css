@@ -1,35 +1,41 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f6f0;color:#142f30;font:16px/1.45 system-ui,sans-serif}
-main{width:min(100%,540px);margin:auto;padding:0 22px 32px}
-header,nav,.tabs{display:flex;align-items:center;justify-content:space-between}
-header{height:78px;border-bottom:1px solid #daded6;margin-bottom:26px}
-strong{font-size:19px;letter-spacing:-.7px}i{color:#00836d;margin-right:6px}
-button,select{cursor:pointer;font:inherit;color:inherit;border:0;border-radius:14px;min-height:46px;padding:10px;background:#e6ebe4}
-button{font-weight:600;font-size:15px}
-button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:default}
-header button,#exit{background:none;padding:0}
-small{font-size:12px;letter-spacing:2px;color:#00725e;font-weight:700}
-h1{font-size:36px;letter-spacing:-1.6px;margin:2px 0 18px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label,summary{font-size:14px;font-weight:600;display:block;margin-bottom:14px}
-select,input[type=range],progress{width:100%;display:block;margin:6px 0 0;background:white;accent-color:#00836d}
-select{font-size:16px;font-weight:400;border:1px solid #dfe4dd}
-.tabs{background:#e6ebe4;padding:4px;border-radius:17px}
-.tabs button{flex:1;padding:6px;font-size:clamp(13px,4vw,16px)}
-button[aria-pressed=true],.primary,#toggle{background:#113e39;color:white}
-p{font-size:14px;color:#526664;margin:12px 0 18px}
-details{margin:4px 0 18px;border-bottom:1px solid #daded6}summary{cursor:pointer;display:list-item}
-.primary{width:100%;padding:16px;font-size:17px;margin-top:8px}
-#count,#feedback,article{text-align:center}
-article{background:#113e39;color:white;border-radius:26px;padding:28px 16px;min-height:315px;margin:14px 0 22px}
-article small,#wave{color:#a7ebc7}article p{color:#d6e8df;font-size:18px}
-#wave{height:75px;display:flex;gap:4px;justify-content:center;align-items:center}
-#wave span{width:4px;background:currentColor;border-radius:6px}
-h2{font-size:clamp(21px,5vw,26px);line-height:1.28;margin:10px 0;overflow-wrap:anywhere}
+body{margin:0;background:white;color:black;font:16px/1.4 "Helvetica Neue",Arial,sans-serif;accent-color:black}
+main{width:min(100%,580px);margin:auto;padding:0 clamp(16px,5vw,32px) 28px}
+header,strong,nav,.tabs,.filter-head,#wave{display:flex;align-items:center}
+header,.filter-head{justify-content:space-between}
+header{height:72px;margin-bottom:22px;border-bottom:1px solid}
+strong{gap:9px;font-size:21px;letter-spacing:-1.1px}
+button,select{cursor:pointer;font:inherit;color:black;background:white;border:1px solid black;border-radius:12px;min-height:46px;padding:10px}
+button{border-radius:99px;font-size:15px;font-weight:700}
+button:hover,button[aria-pressed=true],.primary,#toggle{background:black;color:white}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+#settings,#exit{min-height:38px;padding:8px 16px;font-size:14px}
+small,#position,output,#count{font: bold 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}
+h1{font-size:clamp(39px,10vw,58px);letter-spacing:-.075em;line-height:1;margin:0 0 24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:15px}
+select,input[type=range],progress{width:100%;display:block;margin-top:6px}
+select{font-size:16px;font-weight:400;text-overflow:ellipsis}
+.tabs{padding:4px;border:1px solid;border-radius:99px}
+.tabs button{flex:1;padding:5px;border:none;font-size:clamp(13px,4vw,16px)}
+p{font-size:15px;margin:12px 0 18px}
+#hint,#count,#feedback,article{text-align:center}
+#hint{font-size:14px;font-weight:600}
+.filter-head{border-top:1px solid;margin-bottom:4px}
+#reset{border:none;text-decoration:underline;font-size:13px}
+#basic label:last-child{grid-column:1/-1}
+.primary{width:100%;padding:17px;font-size:18px;margin-top:6px}
+#start::after{content:" ↗";margin-left:6px}
+article{background:black;color:white;border-radius:28px;padding:28px 18px;min-height:320px;margin:16px 0 22px}
+article p{font-size:18px}
+#wave{height:90px;justify-content:center;gap:4px}
+#wave span{width:4px;background:white;border-radius:6px}
+h2{font-size:clamp(22px,6vw,32px);line-height:1.16;letter-spacing:-.04em;margin:10px 0;overflow-wrap:anywhere}
 #position,output{text-align:right;float:right}
-nav{justify-content:center;gap:26px;margin:26px 0}
-nav button{border-radius:50%;width:52px;height:52px}
-#toggle{width:80px;height:80px;font-size:24px}
-input{accent-color:#00725e}input[type=range]{margin:20px 0 30px}
-#notice{color:#983810}#notice:empty{display:none}
+nav{justify-content:center;gap:22px;margin:26px 0}
+nav button{width:52px;height:52px}
+#toggle{width:84px;height:84px;font-size:24px}
+input[type=range]{margin:20px 0 30px}
+#notice{border:2px solid;padding:12px}#notice:empty{display:none}

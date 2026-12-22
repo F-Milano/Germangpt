@@ -2,16 +2,16 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GermanGPT · Listening studio</title><link rel="stylesheet" href="styles.css">
 <body><main>
-<header><strong><i>▮ ▎▌</i> GermanGPT</strong><button id="settings">⚙ Settings</button></header>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10"/><path d="M7 14v4m4-9v14m5-18v22m5-16v10m4-8v6" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>GermanGPT</strong><button id="settings">Settings</button></header>
 <p id="notice" role="alert"></p>
 <section id="setup">
-<small>LISTENING STUDIO</small><h1>New session</h1>
+<h1>New session</h1>
 <div class="pair"><label>From<select id="source"></select></label><label>Learning<select id="target"></select></label></div>
 <div class="tabs"><button id="acquire">Acquisition</button><button id="review">Consolidation</button></div>
 <p id="hint"></p>
 <label id="group" hidden>Practice<select id="status"><option value="">All encountered</option><option value="false">Unknown only</option><option value="true">Known only</option><option value="null">Unassessed only</option></select></label>
+<div class="filter-head"><small>FILTERS</small><button id="reset">Reset</button></div>
 <div class="pair" id="basic"></div>
-<details><summary>Advanced filters</summary><div id="advanced" class="pair"></div></details>
 <label>Session length<select id="duration"><option value="0">All matching sentences</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option></select></label>
 <button class="primary" id="start">Loading…</button><p id="count"></p>
 </section>
@@ -27,7 +27,7 @@
 <section hidden id="prefs"><small>PLAYBACK</small><h1>Settings</h1>
 <label>Speech speed <output id="rateValue"></output><input type="range" min=".5" max="1.5" step=".1" value=".9" id="rate"></label>
 <label>Pause length <output id="factorValue"></output><input type="range" min=".5" max="3" step=".25" value="1.25" id="factor"></label>
-<p>Pauses scale with the length of the spoken sentence.</p>
+<p>In Consolidation, recall and speaking pauses scale with the length of the spoken sentence. Acquisition plays continuously.</p>
 <label><input type="checkbox" checked id="show"> Show target text</label>
 <label><input type="checkbox" checked id="translate"> Show translation</label>
 <p>In Consolidation the answer stays hidden until you hear it. Keep the screen awake for reliable playback.</p>
