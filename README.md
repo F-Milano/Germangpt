@@ -1,5 +1,11 @@
 # GermanGPT v3
 
+## Publishing
+
+Push changes to the six player files on main to request a website sync. The website workflow copies the latest main version to /germangpt/ and requests a Pages build. Documentation and tool changes skip deployment. There is no polling.
+
+The app repository needs an Actions secret named WEBSITE_ACTIONS_TOKEN containing a fine-grained GitHub token scoped to F-Milano/francescomilano-website with Actions read and write. Renew it before expiry. Never commit the token. To publish manually without the secret, run [Sync GermanGPT](https://github.com/F-Milano/francescomilano-website/actions/workflows/germangpt.yml) on main in the website repository.
+
 Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the player](http://127.0.0.1:8000/). Use an HTTP server so modules and JSON load. For GitHub Pages publish the repository root. Anyone with site access can read the published sentences. Keep private notes and credentials out of the repository.
 
 ## Private spreadsheet workflow

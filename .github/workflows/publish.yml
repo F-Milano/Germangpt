@@ -1,0 +1,28 @@
+name: Publish GermanGPT
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - styles.css
+      - js/app.js
+      - js/session.js
+      - js/progress.js
+      - data/sentences.json
+
+permissions: {}
+jobs:
+  request-deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Start website sync
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_ACTIONS_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Add WEBSITE_ACTIONS_TOKEN in GermanGPT repository Actions secrets. See README.md."
+            exit 1
+          fi
+          gh workflow run germangpt.yml --repo F-Milano/francescomilano-website --ref main
